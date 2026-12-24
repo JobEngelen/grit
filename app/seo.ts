@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { site, specialityGroups } from "./site";
 
-// Vercel sets this to the production domain, including a custom one once added.
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 export const seoConfig = {
   siteName: site.name,
-  canonicalBase: productionHost ? `https://${productionHost}` : "http://localhost:3123",
+  // Change this once the site has its own domain.
+  canonicalBase: "https://engelen-stonemasonry-aquascapes.vercel.app",
   locale: "en_AU",
   themeColor: "#f3efe6",
   author: `Cees, ${site.name}`,
