@@ -1,69 +1,170 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import {
+  PiArrowRightLight,
+  PiArrowUpRightLight,
+  PiEnvelopeSimpleLight,
+  PiInstagramLogoLight,
+  PiMapPinLight,
+  PiPhoneLight,
+} from "react-icons/pi";
+import { EnquireButton } from "./components/EnquiryContext";
+import FilmImage from "./components/FilmImage";
+import { TransitionLink } from "./components/PageTransition";
+import { rv } from "./reveal";
+import { buildMetadata, seoConfig } from "./seo";
+import { site } from "./site";
+
+export const metadata: Metadata = buildMetadata({
+  description: seoConfig.defaultDescription,
+  path: "/",
+});
+
+const arrowClass =
+  "size-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="grid min-h-[calc(100dvh-5rem)] px-5 pb-8 md:h-[calc(100dvh-5rem)] md:grid-cols-[1.15fr_1fr] md:gap-12 md:overflow-hidden md:px-10 md:pb-10">
+      <section className="flex min-h-0 flex-col justify-between gap-10 md:gap-0">
+        <div className="pt-6 md:pt-[6vh]">
+          <p
+            style={rv(2)}
+            className="reveal max-w-[44rem] text-2xl leading-[1.2] indent-8 sm:indent-16 md:text-[2.1rem]"
+          >
+            Stonework and landscape construction in {site.area}. Walls,
+            cladding, paving and steps, laid by hand in natural stone.
+          </p>
+          <p
+            style={rv(3)}
+            className="reveal mt-6 max-w-[36rem] text-base leading-snug text-ink-muted"
+          >
+            GRIT Landscapes is run by Cees. Each project is measured and quoted
+            on site, then built by the same small crew from start to finish.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+        <nav>
+          <ol className="text-xl md:text-2xl">
+            <li style={rv(4)} className="reveal border-y border-rule">
+              <TransitionLink
+                href="/about"
+                className="group flex items-baseline justify-between py-2.5"
+              >
+                <span className="flex items-baseline gap-6">
+                  <span className="label text-ink-muted">01</span>
+                  <span className="group-hover:italic">About</span>
+                </span>
+                <PiArrowUpRightLight className={arrowClass} aria-hidden />
+              </TransitionLink>
+            </li>
+            <li style={rv(5)} className="reveal border-b border-rule">
+              <TransitionLink
+                href="/specialities"
+                className="group flex items-baseline justify-between py-2.5"
+              >
+                <span className="flex items-baseline gap-6">
+                  <span className="label text-ink-muted">02</span>
+                  <span className="group-hover:italic">Specialities</span>
+                </span>
+                <PiArrowUpRightLight className={arrowClass} aria-hidden />
+              </TransitionLink>
+            </li>
+            <li style={rv(6)} className="reveal border-b border-rule">
+              <EnquireButton className="group flex w-full items-baseline justify-between py-2.5">
+                <span className="flex items-baseline gap-6">
+                  <span className="label text-ink-muted">03</span>
+                  <span className="group-hover:italic">Enquire</span>
+                </span>
+                <PiArrowUpRightLight className={arrowClass} aria-hidden />
+              </EnquireButton>
+            </li>
+          </ol>
+
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <dl
+              style={rv(7)}
+              className="reveal grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-mono text-[0.6875rem] tracking-[0.06em] text-ink-muted"
+            >
+              <dt className="inline-flex items-center gap-1.5 uppercase">
+                <PiPhoneLight className="size-3.5" aria-hidden />
+                <span>Phone</span>
+              </dt>
+              <dd>
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-ink">
+                  {site.phone}
+                </a>
+              </dd>
+              <dt className="inline-flex items-center gap-1.5 uppercase">
+                <PiEnvelopeSimpleLight className="size-3.5" aria-hidden />
+                <span>Email</span>
+              </dt>
+              <dd>
+                <a href={`mailto:${site.email}`} className="hover:text-ink">
+                  {site.email}
+                </a>
+              </dd>
+              <dt className="inline-flex items-center gap-1.5 uppercase">
+                <PiMapPinLight className="size-3.5" aria-hidden />
+                <span>Area</span>
+              </dt>
+              <dd>{site.area}</dd>
+              <dt className="inline-flex items-center gap-1.5 uppercase">
+                <PiInstagramLogoLight className="size-3.5" aria-hidden />
+                <span>Instagram</span>
+              </dt>
+              <dd>
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink"
+                >
+                  @grit_landscapes
+                </a>
+              </dd>
+            </dl>
+            <EnquireButton
+              style={rv(8)}
+              className="reveal link inline-flex items-center gap-2 text-lg"
+            >
+              <span>Start your project</span>
+              <PiArrowRightLight className="size-4" aria-hidden />
+            </EnquireButton>
+          </div>
+        </nav>
+      </section>
+
+      <section className="grid min-h-0 grid-cols-[1fr_0.45fr] gap-3 pt-8 md:grid-cols-[1fr_0.42fr] md:gap-4 md:pt-[6vh]">
+        <figure className="flex min-h-0 flex-col">
+          <div style={rv(3)} className="reveal-image relative aspect-[3/4] min-h-0 md:aspect-auto md:flex-1">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/cees-thumbsup.png"
+              alt="Cees on a ladder beside a stone wall, giving a thumbs up"
+              fill
+              priority
+              sizes="(min-width: 768px) 35vw, 65vw"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          </div>
+          <figcaption style={rv(6)} className="reveal label mt-2 text-ink-muted">
+            Cees, stone cladding, 2026
+          </figcaption>
+        </figure>
+        <figure className="flex flex-col self-end">
+          <FilmImage
+            src="/images/grit-ig-1.jpg"
+            alt="Natural stone steps and rock channel in a garden bed"
+            variant="sepia"
+            sizes="(min-width: 768px) 15vw, 35vw"
+            style={rv(6)}
+            className="reveal-image aspect-[3/4]"
+          />
+          <figcaption style={rv(8)} className="reveal label mt-2 text-ink-muted">
+            Stone steps, detail
+          </figcaption>
+        </figure>
+      </section>
+    </main>
   );
 }

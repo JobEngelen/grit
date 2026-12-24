@@ -15,3 +15,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Writing rules
+
+- NEVER use em dashes (the long dash character) anywhere: site copy, code, comments, commit messages, or chat replies. Use a full stop, comma, colon, or the word "and" instead.
+- Site copy for GRIT Landscapes must be neutral, plain, and minimal. No cheesy, salesy, or flowery language. Short declarative sentences.

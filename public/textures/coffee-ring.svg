@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+  <defs>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="0.9" />
+    </filter>
+    <radialGradient id="pool" cx="48%" cy="52%" r="50%">
+      <stop offset="0.55" stop-color="#8a5a2b" stop-opacity="0.005" />
+      <stop offset="0.9" stop-color="#8a5a2b" stop-opacity="0.015" />
+      <stop offset="1" stop-color="#8a5a2b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g filter="url(#rough)">
+    <circle cx="260" cy="260" r="200" fill="url(#pool)" />
+    <circle cx="260" cy="260" r="199" fill="none" stroke="#6e4220" stroke-opacity="0.04" stroke-width="3" />
+    <circle cx="260" cy="260" r="194" fill="none" stroke="#6e4220" stroke-opacity="0.012" stroke-width="9" />
+    <path d="M 95 330 A 190 190 0 0 1 120 140" fill="none" stroke="#6e4220" stroke-opacity="0.025" stroke-width="2" />
+  </g>
+</svg>

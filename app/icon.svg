@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <ellipse cx="32" cy="32" rx="31" ry="21" fill="#2b1e14" />
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="28"
+    ry="18"
+    fill="none"
+    stroke="#c6e23a"
+    stroke-opacity="0.55"
+    stroke-width="1.2"
+  />
+  <text
+    x="32"
+    y="36.5"
+    text-anchor="middle"
+    fill="#c6e23a"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="16"
+    letter-spacing="2"
+  >
+    GRIT
+  </text>
+</svg>

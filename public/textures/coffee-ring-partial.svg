@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="460" viewBox="0 0 460 460">
+  <defs>
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="19" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="0.8" />
+    </filter>
+  </defs>
+  <g filter="url(#rough)" fill="none" stroke="#6e4220">
+    <path d="M 60 250 A 172 172 0 1 1 300 388" stroke-opacity="0.07" stroke-width="2.5" />
+    <path d="M 70 240 A 164 164 0 0 1 220 66" stroke-opacity="0.025" stroke-width="10" />
+  </g>
+  <g filter="url(#rough)" fill="#6e4220">
+    <circle cx="352" cy="402" r="7" fill-opacity="0.1" />
+    <circle cx="376" cy="420" r="3.5" fill-opacity="0.12" />
+    <circle cx="330" cy="428" r="2.5" fill-opacity="0.1" />
+  </g>
+</svg>

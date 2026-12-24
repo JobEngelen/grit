@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3efe6;
+  --ink: #2b2118;
+  --ink-muted: #7a6f62;
+  --rule: #d6cfc2;
+  --lime: #c6e23a;
+  --brown: #2b1e14;
+  --docket: #cfe3cf;
+  --docket-ink: #2f3a2f;
+  --tab-width: 44px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-lime: var(--lime);
+  --color-brown: var(--brown);
+  --color-docket: var(--docket);
+  --color-docket-ink: var(--docket-ink);
+  --font-display: var(--font-display-face), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-display-face), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+  background-color: var(--paper);
+  background-image:
+    url("/textures/coffee-ring.svg?v=4"),
+    url("/textures/coffee-ring-partial.svg?v=3"),
+    url("/textures/paper-mottle.svg?v=2"),
+    url("/textures/paper-grain.svg?v=2");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-position:
+    left 34% top -150px,
+    left -170px bottom -190px,
+    center,
+    0 0;
+  background-size: 360px, 440px, cover, 400px;
+  background-attachment: scroll, scroll, fixed, scroll;
+  background-blend-mode: multiply;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Archival green scrollbars matching the enquiry docket. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--docket-ink) 55%, var(--docket)) var(--docket);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--docket);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--docket-ink) 45%, var(--docket));
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--docket-ink) 75%, var(--docket));
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Film grain laid over filtered photos. */
+.grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  animation: grain 0.9s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
+
+/* Page entrance. Type settles like ink, photos develop like prints, the logo stamps in.
+   Elements set --i to stagger their start. */
+@keyframes ink-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes develop {
+  0% { opacity: 0; filter: brightness(1.9) contrast(0.35) blur(2px); }
+  30% { opacity: 1; }
+  100% { opacity: 1; filter: brightness(1) contrast(1) blur(0); }
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.3) rotate(-8deg); }
+  55% { opacity: 1; transform: scale(0.96) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+.reveal {
+  animation: ink-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+
+.reveal-image {
+  animation: develop 1.8s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms + 120ms);
+}
+
+.reveal-stamp {
+  animation: stamp-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-image,
+  .reveal-stamp {
+    animation: none;
+  }
+}
+
+@keyframes stamp {
+  0% { opacity: 0; scale: 1.6; }
+  100% { opacity: 1; scale: 1; }
+}
+
+/* Same stock as the page body, for sheets that sit above it. */
+.paper-sheet {
+  background-color: var(--paper);
+  background-image:
+    url("/textures/paper-mottle.svg?v=2"),
+    url("/textures/paper-grain.svg?v=2");
+  background-repeat: no-repeat, repeat;
+  background-size: cover, 400px;
+  background-blend-mode: multiply;
+}
+
+/* Soft fibre texture for the enquiry docket. */
+.paper-texture {
+  background-color: var(--docket);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+.lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.75rem - 1px),
+    color-mix(in srgb, var(--docket-ink) 35%, transparent) calc(1.75rem - 1px),
+    color-mix(in srgb, var(--docket-ink) 35%, transparent) 1.75rem
+  );
+  line-height: 1.75rem;
+  background-attachment: local;
 }
