@@ -13,7 +13,7 @@ import {
   PiXLight,
 } from "react-icons/pi";
 import { useEnquiry } from "./EnquiryContext";
-import { site, specialities } from "../site";
+import { site, specialityGroups } from "../site";
 
 const timings = ["As soon as possible", "1 to 3 months", "3 to 6 months", "Later"];
 
@@ -97,9 +97,9 @@ export default function EnquiryDrawer() {
               <div className="mt-4 border-t border-dashed border-docket-ink/40" />
 
               <div className="mt-7 grid grid-cols-[1fr_6.5rem] border-b border-docket-ink sm:grid-cols-[1fr_8.5rem]">
-                <div className="flex h-16 items-end gap-4 border-r border-docket-ink pb-2 text-xs tracking-[0.08em] sm:h-20 sm:gap-6">
-                  <span>GRIT</span>
-                  <span>LANDSCAPES</span>
+                <div className="flex h-16 flex-col justify-end gap-0.5 border-r border-docket-ink pb-2 text-xs tracking-[0.08em] sm:h-20">
+                  <span>ENGELEN</span>
+                  <span>STONEMASONRY &amp; AQUASCAPES</span>
                 </div>
                 <div className="flex items-center justify-end text-2xl">
                   001
@@ -131,22 +131,29 @@ export default function EnquiryDrawer() {
               </div>
 
               <p className="label mt-6 text-xs">Project type</p>
-              <div className="mt-1.5 grid grid-cols-1 border-t border-l border-docket-ink sm:grid-cols-2">
-                {specialities.map((s) => (
-                  <label
-                    key={s.title}
-                    className="flex cursor-pointer items-center gap-2.5 border-r border-b border-docket-ink px-2.5 py-2"
-                  >
-                    <input
-                      type="checkbox"
-                      name="type"
-                      value={s.title}
-                      className="size-3.5 accent-docket-ink"
-                    />
-                    <span className="text-xs uppercase">{s.title}</span>
-                  </label>
-                ))}
-              </div>
+              {specialityGroups.map((group) => (
+                <fieldset key={group.id} className="mt-3">
+                  <legend className="text-base italic">{group.title}</legend>
+                  <div className="mt-1.5 grid grid-cols-1 border-t border-l border-docket-ink sm:grid-cols-2">
+                    {group.items
+                      .filter((item) => !item.extra)
+                      .map((item) => (
+                        <label
+                          key={item.title}
+                          className="flex cursor-pointer items-center gap-2.5 border-r border-b border-docket-ink px-2.5 py-2"
+                        >
+                          <input
+                            type="checkbox"
+                            name="type"
+                            value={item.title}
+                            className="size-3.5 shrink-0 accent-docket-ink"
+                          />
+                          <span className="text-xs uppercase">{item.title}</span>
+                        </label>
+                      ))}
+                  </div>
+                </fieldset>
+              ))}
 
               <p className="label mt-6 text-xs">Timing</p>
               <div className="mt-1.5 grid grid-cols-2 border-t border-l border-docket-ink sm:grid-cols-4">
@@ -174,8 +181,8 @@ export default function EnquiryDrawer() {
               </label>
 
               <div className="mt-8 grid grid-cols-1 gap-1 border-y border-docket-ink py-2 text-xs uppercase tracking-[0.06em] sm:grid-cols-2 sm:gap-0">
-                <span>GRIT Landscapes: Enquiry</span>
-                <span className="sm:border-l sm:border-docket-ink sm:pl-2.5">{site.email}</span>
+                <span>Engelen: Enquiry</span>
+                <span className="sm:border-l sm:border-docket-ink sm:pl-2.5">{site.email || site.phone}</span>
               </div>
             </div>
 
@@ -197,7 +204,7 @@ export default function EnquiryDrawer() {
           {received && (
             <div
               role="status"
-              className="pointer-events-none absolute right-8 bottom-24 -rotate-12 animate-[stamp_0.35s_ease-out] border-4 border-double border-brown/80 px-6 py-3 text-center font-mono text-brown/80 mix-blend-multiply"
+              className="pointer-events-none absolute right-8 bottom-24 -rotate-12 animate-[stamp_0.35s_ease-out] border-4 border-double border-brand/80 px-6 py-3 text-center font-mono text-brand/80 mix-blend-multiply"
             >
               <p className="text-3xl tracking-[0.2em]">RECEIVED</p>
               <p className="mt-1 text-xs tracking-[0.15em]">{today}</p>

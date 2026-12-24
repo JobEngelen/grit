@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   PiArrowUpRightLight,
@@ -29,18 +30,23 @@ export function Logo({ onClick }: { onClick?: () => void }) {
     <TransitionLink
       href="/"
       onClick={onClick}
-      aria-label="GRIT Landscapes, home"
-      className="relative inline-flex h-[56px] w-[108px] flex-col items-center justify-center rounded-[50%] bg-brown leading-none text-lime sm:h-[62px] sm:w-[118px]"
+      aria-label={`${site.name}, home`}
+      className="inline-flex flex-col items-center text-brand"
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-[4px] rounded-[50%] border border-lime/45"
+      <Image
+        src="/images/engelen-emblem.webp"
+        alt=""
+        width={278}
+        height={362}
+        sizes="48px"
+        loading="eager"
+        className="h-[60px] w-auto"
       />
-      <span className="font-display text-[1.25rem] tracking-[0.14em] sm:text-[1.375rem]">
-        GRIT
+      <span className="mt-1.5 text-[1.0625rem] leading-none tracking-[0.2em] indent-[0.2em]">
+        ENGELEN
       </span>
-      <span className="mt-0.5 font-display text-[0.45rem] tracking-[0.3em] sm:text-[0.5rem]">
-        landscapes
+      <span className="mt-1 text-[0.5625rem] leading-none tracking-[0.1em] whitespace-nowrap">
+        STONEMASONRY &amp; AQUASCAPES
       </span>
     </TransitionLink>
   );
@@ -62,7 +68,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="flex h-20 items-center justify-between px-5 md:px-10">
+      <header className="flex h-(--header-height) items-center justify-between px-5 md:px-10">
         <Logo />
 
         <nav aria-label="Main" className="label hidden gap-5 text-ink-muted md:flex">
@@ -122,7 +128,7 @@ export default function SiteHeader() {
         }`}
       >
         <div>
-          <div className="flex h-10 items-center justify-between">
+          <div className="flex items-start justify-between">
             <Logo onClick={() => setMenuOpen(false)} />
             <button
               type="button"
@@ -189,15 +195,19 @@ export default function SiteHeader() {
               {site.phone}
             </a>
           </dd>
-          <dt className="inline-flex items-center gap-1.5">
-            <PiEnvelopeSimpleLight className="size-3.5" aria-hidden />
-            <span>Email</span>
-          </dt>
-          <dd className="normal-case">
-            <a href={`mailto:${site.email}`} className="hover:text-ink">
-              {site.email}
-            </a>
-          </dd>
+          {site.email && (
+            <>
+              <dt className="inline-flex items-center gap-1.5">
+                <PiEnvelopeSimpleLight className="size-3.5" aria-hidden />
+                <span>Email</span>
+              </dt>
+              <dd className="normal-case">
+                <a href={`mailto:${site.email}`} className="hover:text-ink">
+                  {site.email}
+                </a>
+              </dd>
+            </>
+          )}
           <dt className="inline-flex items-center gap-1.5">
             <PiMapPinLight className="size-3.5" aria-hidden />
             <span>Area</span>

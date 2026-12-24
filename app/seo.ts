@@ -1,32 +1,37 @@
 import type { Metadata } from "next";
-import { site, specialities } from "./site";
+import { site, specialityGroups } from "./site";
+
+// Vercel sets this to the production domain, including a custom one once added.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const seoConfig = {
   siteName: site.name,
-  canonicalBase: "https://gritlandscapes.com.au",
+  canonicalBase: productionHost ? `https://${productionHost}` : "http://localhost:3123",
   locale: "en_AU",
   themeColor: "#f3efe6",
-  author: "Cees, GRIT Landscapes",
-  defaultTitle: "GRIT Landscapes | Stonework and Landscape Construction in Anglesea",
+  author: `Cees, ${site.name}`,
+  defaultTitle: `${site.name} | Anglesea, Surf Coast and Bellarine`,
   defaultDescription:
-    "Natural stonework and landscape construction in Anglesea and around. Stone cladding, dry stone walls, retaining walls, paving, steps and garden landscaping laid by hand.",
+    "Stonemason and aquascaper based in Anglesea, working across the Surf Coast and Bellarine. Rock walls, stone cladding, paving, natural ponds, waterfalls and creek beds.",
   defaultOgImage: {
-    url: "/images/cees-thumbsup.png",
+    url: "/share.jpg",
     width: 1200,
     height: 630,
-    alt: "Cees from GRIT Landscapes beside a hand-laid natural stone wall",
+    alt: "Cees beside a hand-laid natural stone wall",
   },
   keywords: [
-    "GRIT Landscapes",
+    site.name,
     "stonemason Anglesea",
-    "stonework Anglesea",
-    "landscape construction Anglesea",
+    "stonemason Surf Coast",
+    "stonemason Bellarine",
     "stone cladding Surf Coast",
-    "dry stone walls Victoria",
-    "retaining walls Anglesea",
-    "natural stone paving and steps",
-    "garden landscaping Surf Coast",
-    "sandstone granite bluestone masonry",
+    "dry stack retaining walls",
+    "boulder retaining walls",
+    "crazy paving Surf Coast",
+    "reclaimed brick paving",
+    "swimming ponds Victoria",
+    "natural pond builder Surf Coast",
+    "waterfalls and dry creek beds",
   ],
   areaServed: [
     "Anglesea",
@@ -36,6 +41,7 @@ export const seoConfig = {
     "Bellbrae",
     "Lorne",
     "Surf Coast",
+    "Bellarine Peninsula",
   ],
   socials: {
     instagram: site.instagram,
@@ -101,8 +107,7 @@ export function organizationJsonLd() {
         description: seoConfig.defaultDescription,
         image: `${seoConfig.canonicalBase}${seoConfig.defaultOgImage.url}`,
         telephone: site.phone,
-        email: site.email,
-        foundingDate: "2019",
+        ...(site.email ? { email: site.email } : {}),
         founder: {
           "@type": "Person",
           name: "Cees",
@@ -120,14 +125,21 @@ export function organizationJsonLd() {
         sameAs: Object.values(seoConfig.socials),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Stonework and Landscaping Services",
-          itemListElement: specialities.map((s) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: s.title,
-              description: s.text,
-            },
+          name: "Stonemasonry, Paving and Aquascapes",
+          itemListElement: specialityGroups.map((group) => ({
+            "@type": "OfferCatalog",
+            name: group.title,
+            description: group.intro,
+            itemListElement: group.items
+              .filter((item) => !item.extra)
+              .map((item) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: item.title,
+                  description: item.text,
+                },
+              })),
           })),
         },
       },

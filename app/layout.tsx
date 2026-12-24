@@ -3,6 +3,7 @@ import { Fanwood_Text } from "next/font/google";
 import "./globals.css";
 import { EnquiryProvider } from "./components/EnquiryContext";
 import EnquiryDrawer from "./components/EnquiryDrawer";
+import { LightboxProvider } from "./components/Lightbox";
 import {
   PageTransitionProvider,
   PageTransitionShell,
@@ -78,11 +79,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <PageTransitionProvider>
           <EnquiryProvider>
-            <div className="pr-(--tab-width)">
-              <SiteHeader />
-              <PageTransitionShell>{children}</PageTransitionShell>
-            </div>
-            <EnquiryDrawer />
+            <LightboxProvider>
+              <div className="pr-(--tab-width)">
+                <SiteHeader />
+                <PageTransitionShell>{children}</PageTransitionShell>
+              </div>
+              <EnquiryDrawer />
+            </LightboxProvider>
           </EnquiryProvider>
         </PageTransitionProvider>
       </body>

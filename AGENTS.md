@@ -16,7 +16,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Package manager
+
+- NEVER use npm, npx, yarn or pnpm in this project. Use bun.
+- Install: `bun install`. Add a package: `bun add <name>`. Remove: `bun remove <name>`.
+- Scripts: `bun run dev`, `bun run build`, `bun run lint`. One-off binaries: `bunx <name>` instead of `npx <name>`.
+- The lockfile is `bun.lock`. Do not create or commit `package-lock.json`.
+
 ## Writing rules
 
 - NEVER use em dashes (the long dash character) anywhere: site copy, code, comments, commit messages, or chat replies. Use a full stop, comma, colon, or the word "and" instead.
-- Site copy for GRIT Landscapes must be neutral, plain, and minimal. No cheesy, salesy, or flowery language. Short declarative sentences.
+- Site copy for Engelen Stonemasonry & Aquascapes must be neutral, plain, and minimal. No cheesy, salesy, or flowery language. Short declarative sentences.
